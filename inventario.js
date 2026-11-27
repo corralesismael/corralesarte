@@ -1,5 +1,5 @@
 /* ==========================================
-   CORRALES — SISTEMA DE INVENTARIO
+   CORRALES — SISTEMA DE INVENTARIO V2
    Supabase + GitHub Pages
 ========================================== */
 
@@ -15,6 +15,7 @@
 
   let inventory = new Map();
   let inventoryReady = false;
+  let refreshing = false;
 
   /* IDIOMA ACTUAL */
 
@@ -40,6 +41,30 @@
 
   }
 
+  /* MOSTRAR U OCULTAR ELEMENTOS */
+
+  function setVisible(element, visible) {
+
+    if (!element) return;
+
+    element.hidden = !visible;
+
+    if (visible) {
+
+      element.style.removeProperty("display");
+
+    } else {
+
+      element.style.setProperty(
+        "display",
+        "none",
+        "important"
+      );
+
+    }
+
+  }
+
   /* CONSULTAR SUPABASE */
 
   async function loadInventory() {
@@ -58,19 +83,23 @@
     );
 
     if (!response.ok) {
+
       throw new Error(
         "Inventory API: " + response.status
       );
+
     }
 
     const artworks = await response.json();
 
     inventory = new Map(
       artworks.map(function (artwork) {
+
         return [
           artwork.id,
           artwork.available
         ];
+
       })
     );
 
@@ -84,11 +113,8 @@
 
     try {
 
-      const pathname =
-        new URL(url, window.location.href)
-          .pathname;
-
-      return pathname
+      return new URL(url, window.location.href)
+        .pathname
         .split("/")
         .pop()
         .replace(/\.html$/i, "");
@@ -96,6 +122,37 @@
     } catch (error) {
 
       return "";
+
+    }
+
+  }
+
+  /* ETIQUETA DE VENDIDO */
+
+  function updateBadge(container, sold) {
+
+    if (!container) return;
+
+    let badge =
+      container.querySelector(".sold-badge");
+
+    if (sold) {
+
+      if (!badge) {
+
+        badge = document.createElement("span");
+        badge.className = "sold-badge";
+
+        container.appendChild(badge);
+
+      }
+
+      setText(badge, "Vendido", "Sold");
+      setVisible(badge, true);
+
+    } else if (badge) {
+
+      setVisible(badge, false);
 
     }
 
@@ -112,13 +169,12 @@
       .forEach(function (card) {
 
         const imageLink =
-          card.querySelector(
-            ".archive-image-link"
-          );
+          card.querySelector(".archive-image-link");
 
         if (!imageLink) return;
 
         const id =
+          card.dataset.artworkId ||
           getArtworkId(imageLink.href);
 
         if (!inventory.has(id)) return;
@@ -135,55 +191,15 @@
         const price =
           card.querySelector(".archive-price");
 
-        let badge =
-          card.querySelector(".sold-badge");
+        setVisible(price, available);
 
-        if (!available) {
+        setText(
+          status,
+          available ? "Disponible" : "Vendido",
+          available ? "Available" : "Sold"
+        );
 
-          if (price) {
-            price.hidden = true;
-            price.style.display = "none";
-          }
-
-          setText(
-            status,
-            "Vendido",
-            "Sold"
-          );
-
-          if (!badge) {
-
-            badge =
-              document.createElement("span");
-
-            badge.className = "sold-badge";
-
-            imageLink.appendChild(badge);
-
-          }
-
-          setText(
-            badge,
-            "Vendido",
-            "Sold"
-          );
-
-        } else {
-
-          if (price) {
-            price.hidden = false;
-            price.style.removeProperty("display");
-          }
-
-          if (badge) badge.remove();
-
-          setText(
-            status,
-            "Disponible",
-            "Available"
-          );
-
-        }
+        updateBadge(imageLink, !available);
 
       });
 
@@ -217,118 +233,179 @@
 
   }
 
+  /* ESTILOS DE ETIQUETA INDIVIDUAL */
+
+  function installArtworkStyles() {
+
+    if (
+      document.getElementById(
+        "corrales-inventory-styles"
+      )
+    ) return;
+
+    const style =
+      document.createElement("style");
+
+    style.id = "corrales-inventory-styles";
+
+    style.textContent = `
+
+      .artwork-image-inner {
+        position: relative;
+      }
+
+      .artwork-image-inner .sold-badge {
+        position: absolute;
+        left: 18px;
+        bottom: 18px;
+        z-index: 2;
+        padding: 12px 24px;
+        border-radius: 12px;
+        background: #d00000;
+        color: #ffffff;
+        font-family: "DM Sans", sans-serif;
+        font-size: 22px;
+        font-weight: 400;
+        letter-spacing: .08em;
+        line-height: 1.2;
+        pointer-events: none;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      @media (max-width: 800px) {
+
+        .artwork-image-inner .sold-badge {
+          left: 12px;
+          bottom: 12px;
+          padding: 10px 18px;
+          border-radius: 10px;
+          font-size: 18px;
+        }
+
+      }
+
+    `;
+
+    document.head.appendChild(style);
+
+  }
+
   /* ACTUALIZAR FICHA INDIVIDUAL */
 
   function updateArtwork() {
 
-    if (!inventoryReady) return;
+    const artworkMeta =
+      document.querySelector(".artwork-meta");
+
+    if (!artworkMeta) return;
+
+    const main =
+      document.querySelector("main[data-artwork-id]");
 
     const id =
-      getArtworkId(window.location.href);
+      main
+        ? main.dataset.artworkId
+        : getArtworkId(window.location.href);
 
-    if (!inventory.has(id)) return;
+    const verified =
+      inventoryReady &&
+      inventory.has(id) &&
+      typeof inventory.get(id) === "boolean";
 
     const available =
+      verified &&
       inventory.get(id) === true;
 
-    const rows =
-      document.querySelectorAll(
-        ".artwork-meta-row"
+    const sold =
+      verified &&
+      inventory.get(id) === false;
+
+    /* DATOS TÉCNICOS */
+
+    document
+      .querySelectorAll(".artwork-meta-row")
+      .forEach(function (row) {
+
+        const label =
+          row.querySelector(".artwork-meta-label");
+
+        const value =
+          row.querySelector(".artwork-meta-value");
+
+        if (!label) return;
+
+        const spanish =
+          label.getAttribute("data-es");
+
+        if (spanish === "Estado") {
+
+          if (sold) {
+
+            setText(value, "Vendido", "Sold");
+
+          } else if (available) {
+
+            setText(
+              value,
+              "Disponible",
+              "Available"
+            );
+
+          } else {
+
+            setText(
+              value,
+              "Disponibilidad por confirmar",
+              "Availability unconfirmed"
+            );
+
+          }
+
+        }
+
+        if (
+          spanish === "Precio" ||
+          spanish === "Envío"
+        ) {
+
+          setVisible(row, available);
+
+        }
+
+      });
+
+    /* BOTÓN DE COMPRA */
+
+    document
+      .querySelectorAll(".artwork-purchase")
+      .forEach(function (purchase) {
+
+        setVisible(purchase, available);
+
+      });
+
+    /* CONSULTAR DISPONIBILIDAD */
+
+    const acquisition =
+      document.getElementById(
+        "artworkAcquisition"
       );
 
-    rows.forEach(function (row) {
+    setVisible(acquisition, !sold);
 
-      const label =
-        row.querySelector(
-          ".artwork-meta-label"
-        );
+    /* ETIQUETA SOBRE LA FOTOGRAFÍA */
 
-      const value =
-        row.querySelector(
-          ".artwork-meta-value"
-        );
+    const imageContainer =
+      document.querySelector(
+        ".artwork-image-inner"
+      );
 
-      if (!label) return;
+    installArtworkStyles();
 
-      const spanish =
-        label.getAttribute("data-es");
-
-      if (spanish === "Estado") {
-
-        setText(
-          value,
-          available
-            ? "Disponible"
-            : "Vendido",
-          available
-            ? "Available"
-            : "Sold"
-        );
-
-      }
-
-      if (spanish === "Precio") {
-
-        row.hidden = !available;
-
-        if (!available) {
-          row.style.display = "none";
-        } else {
-          row.style.removeProperty("display");
-        }
-
-      }
-
-    });
-
-    document
-      .querySelectorAll(".artwork-purchase")
-      .forEach(function (purchase) {
-
-        purchase.hidden = !available;
-
-        if (!available) {
-          purchase.style.setProperty(
-            "display",
-            "none",
-            "important"
-          );
-        } else {
-          purchase.style.removeProperty(
-            "display"
-          );
-        }
-
-      });
-
-  }
-
-  /* PROTEGER COMPRA SI NO HAY INVENTARIO */
-
-  function disablePurchase() {
-
-    const id =
-      getArtworkId(window.location.href);
-
-    if (!document.querySelector(".artwork-meta")) {
-      return;
-    }
-
-    if (inventoryReady && inventory.has(id)) {
-      return;
-    }
-
-    document
-      .querySelectorAll(".artwork-purchase")
-      .forEach(function (purchase) {
-
-        purchase.style.setProperty(
-          "display",
-          "none",
-          "important"
-        );
-
-      });
+    updateBadge(imageContainer, sold);
 
   }
 
@@ -338,13 +415,16 @@
 
     updateArchive();
     updateArtwork();
-    disablePurchase();
 
   }
 
-  /* SINCRONIZAR */
+  /* SINCRONIZAR CON SUPABASE */
 
   async function refreshInventory() {
+
+    if (refreshing) return;
+
+    refreshing = true;
 
     try {
 
@@ -360,12 +440,16 @@
 
       inventoryReady = false;
 
-      disablePurchase();
+      updateArtwork();
 
       console.error(
         "CORRALES: error de inventario.",
         error
       );
+
+    } finally {
+
+      refreshing = false;
 
     }
 
@@ -375,7 +459,7 @@
 
   function initialize() {
 
-    disablePurchase();
+    updateArtwork();
 
     refreshInventory();
 
@@ -394,7 +478,9 @@
       function () {
 
         if (!document.hidden) {
+
           refreshInventory();
+
         }
 
       }
