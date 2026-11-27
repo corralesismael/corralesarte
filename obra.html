@@ -257,6 +257,16 @@
       pointer-events: none;
     }
 
+    /* CONTROL VISUAL DE DISPONIBILIDAD */
+
+    .archive-card[data-available="true"] .sold-badge {
+      display: none !important;
+    }
+
+    .archive-card[data-available="false"] .archive-price {
+      display: none !important;
+    }
+
     /* CIERRE */
 
     .archive-final {
@@ -660,6 +670,79 @@
     <!-- GALERÍA -->
 
     <section class="archive-grid">
+
+      <!-- FLORES AMARILLAS -->
+
+      <article
+        class="archive-card"
+        data-artwork-id="floresamarillas"
+        data-available="true"
+      >
+
+        <a
+          href="./floresamarillas.html"
+          class="archive-image-link"
+        >
+
+          <img
+            src="./assets/floresamarillas.jpg"
+            alt="Flores amarillas"
+            loading="lazy"
+          >
+
+          <span
+            class="sold-badge"
+            data-es="Vendido"
+            data-en="Sold"
+          >
+            Vendido
+          </span>
+
+        </a>
+
+        <div class="archive-card-content">
+
+          <h2>
+            <a
+              href="./floresamarillas.html"
+              data-es="Flores amarillas"
+              data-en="Yellow Flowers"
+            >
+              Flores amarillas
+            </a>
+          </h2>
+
+          <p
+            class="archive-meta"
+            data-es="2025 · Acrílico sobre lienzo"
+            data-en="2025 · Acrylic on canvas"
+          >
+            2025 · Acrílico sobre lienzo
+          </p>
+
+          <p class="archive-meta">
+            61 × 51 cm
+          </p>
+
+          <div class="archive-card-bottom">
+
+            <span class="archive-price">
+              $10 USD
+            </span>
+
+            <span
+              class="archive-status"
+              data-es="Disponible"
+              data-en="Available"
+            >
+              Disponible
+            </span>
+
+          </div>
+
+        </div>
+
+      </article>
 
       <!-- ESE CONSUELO -->
 
