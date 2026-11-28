@@ -1,5 +1,5 @@
 /* ==========================================
-   CORRALES — SISTEMA DE INVENTARIO V2
+   CORRALES — SISTEMA DE INVENTARIO V3
    Supabase + GitHub Pages
 ========================================== */
 
@@ -271,6 +271,14 @@
         pointer-events: none;
       }
 
+      .artwork-meta-value.sold-status { color: #b40000; font-weight: 600; }
+      .artwork-sold-notice { margin-top: 30px; padding: 22px 24px; border: 1px solid var(--line, #c8c3ba); background: #e9e3da; }
+      .artwork-sold-notice p { margin: 0; font-size: .92rem; line-height: 1.7; color: #4f4a43; }
+      @media (max-width: 800px) {
+        .artwork-sold-notice { padding: 18px; }
+        .artwork-sold-notice p { font-size: .88rem; }
+      }
+
       [hidden] {
         display: none !important;
       }
@@ -341,6 +349,7 @@
           label.getAttribute("data-es");
 
         if (spanish === "Estado") {
+          if (value) value.classList.toggle("sold-status", sold);
 
           if (sold) {
 
@@ -384,6 +393,19 @@
       .forEach(function (purchase) {
 
         setVisible(purchase, available);
+        let notice = purchase.nextElementSibling;
+        if (!notice || !notice.classList.contains("artwork-sold-notice")) {
+          notice = document.createElement("div");
+          notice.className = "artwork-sold-notice";
+          notice.setAttribute("role", "status");
+          notice.hidden = true;
+          notice.appendChild(document.createElement("p"));
+          purchase.insertAdjacentElement("afterend", notice);
+        }
+        setText(notice.querySelector("p"),
+          "Esta obra ha sido vendida y ya no se encuentra disponible para adquisición.",
+          "This artwork has been sold and is no longer available for purchase.");
+        setVisible(notice, sold);
 
       });
 
