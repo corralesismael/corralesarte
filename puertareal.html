@@ -188,15 +188,11 @@
       line-height: 1.5;
     }
 
-    /* BOTÓN DE ADQUISICIÓN */
-
-    .artwork-purchase {
-      margin-top: 24px !important;
-      padding: 0 !important;
-    }
-
-    .artwork-purchase .artwork-button {
-      margin-top: 0 !important;
+    .artwork-sold-notice { margin-top: 30px; padding: 22px 24px; border: 1px solid var(--line, #c8c3ba); background: #e9e3da; }
+    .artwork-sold-notice p { margin: 0; font-size: .92rem; line-height: 1.7; color: #4f4a43; }
+    @media (max-width: 800px) {
+      .artwork-sold-notice { padding: 18px; }
+      .artwork-sold-notice p { font-size: .88rem; }
     }
 
     /* SOBRE LA OBRA */
@@ -387,10 +383,6 @@
 
       .artwork-meta-value {
         font-size: .9rem;
-      }
-
-      .artwork-purchase {
-        margin-top: 26px !important;
       }
 
       .artwork-purchase .artwork-button {
@@ -738,8 +730,14 @@
 
             </div>
 
-                      </div>
+          </div>
 
+          <div class="artwork-sold-notice" role="status">
+            <p
+              data-es="Esta obra ha sido vendida y ya no se encuentra disponible para adquisición."
+              data-en="This artwork has been sold and is no longer available for purchase."
+            >Esta obra ha sido vendida y ya no se encuentra disponible para adquisición.</p>
+          </div>
 
         </div>
 
