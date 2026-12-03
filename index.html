@@ -200,6 +200,22 @@
       color: var(--muted);
     }
 
+    .home-sold-image {
+      position: relative;
+    }
+
+    .home-sold-image .sold-badge {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #d00000;
+      color: #fff;
+      font-size: .85rem;
+      line-height: 1.2;
+    }
+
     /* DOS COLUMNAS */
 
     #corrales-seleccion-actual {
@@ -887,12 +903,13 @@
 
         <article class="work">
 
-          <a href="./banco.html">
+          <a href="./banco.html" class="home-sold-image">
             <img
               src="./assets/banco.jpg"
               alt="Solo amo a mi cuenta de banco"
               loading="lazy"
             >
+            <span class="sold-badge" data-es="Vendido" data-en="Sold">Vendido</span>
           </a>
 
           <h3>
@@ -902,7 +919,6 @@
           </h3>
 
           <p>2025 · 50 × 35 cm</p>
-          <p>$80 USD</p>
 
         </article>
 
