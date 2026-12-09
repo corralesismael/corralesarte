@@ -2,12 +2,9 @@
 <html lang="es">
 
 <head>
-  <meta charset="UTF-8">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Ese consuelo — Ismael Corrales</title>
 
@@ -25,6 +22,7 @@
   >
 
   <link rel="stylesheet" href="./styles.css?v=147">
+  <link rel="stylesheet" href="./artwork-sheet.css">
 
   <style>
 
@@ -34,18 +32,11 @@
       position: sticky !important;
       top: 0 !important;
       z-index: 999999 !important;
-
-      transition:
-        transform .3s ease,
-        opacity .3s ease !important;
-
+      transition: transform .3s ease, opacity .3s ease !important;
       will-change: transform;
-
       background: rgba(243,239,231,.96) !important;
-
       backdrop-filter: blur(10px) !important;
       -webkit-backdrop-filter: blur(10px) !important;
-
       overflow: visible !important;
     }
 
@@ -66,7 +57,6 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-
       font-family: "DM Sans", sans-serif;
       font-size: 11px;
       letter-spacing: .08em;
@@ -101,158 +91,10 @@
       display: none;
     }
 
-    /* IMAGEN */
+    /* CONTROL DE VISIBILIDAD */
 
-    .artwork-image-section {
-      padding: 60px 28px 0;
-    }
-
-    .artwork-image-inner {
-      max-width: 1420px;
-      margin: 0 auto;
-    }
-
-    .artwork-image-inner img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    /* INFORMACIÓN */
-
-    .artwork-details {
-      padding: 85px 28px 80px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .artwork-details-inner {
-      max-width: 1420px;
-      margin: 0 auto;
-
-      display: grid;
-      grid-template-columns: .38fr 1.62fr;
-      gap: 60px;
-    }
-
-    .artwork-details-title h2 {
-      margin: 0;
-      max-width: 8ch;
-
-      font-size: clamp(3.3rem,6vw,6rem);
-      line-height: .93;
-      font-weight: 400;
-      letter-spacing: -.03em;
-    }
-
-    .section-label {
-      margin: 0 0 16px;
-
-      font-family: "DM Sans", sans-serif;
-      font-size: .68rem;
-      font-weight: 500;
-
-      letter-spacing: .15em;
-      line-height: 1.4;
-      text-transform: uppercase;
-
-      color: #6f6a62;
-    }
-
-    /* DATOS TÉCNICOS */
-
-    .artwork-meta {
-      border-top: 1px solid var(--line);
-    }
-
-    .artwork-meta-row {
-      display: grid;
-      grid-template-columns: 145px 1fr;
-      gap: 28px;
-
-      padding: 20px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .artwork-meta-label {
-      font-size: .66rem;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .artwork-meta-value {
-      font-size: .95rem;
-      line-height: 1.5;
-    }
-
-    /* BOTÓN DE ADQUISICIÓN */
-
-    .artwork-purchase {
-      margin-top: 24px !important;
-      padding: 0 !important;
-    }
-
-    .artwork-purchase .artwork-button {
-      margin-top: 0 !important;
-    }
-
-    /* SOBRE LA OBRA */
-
-    .artwork-story {
-      padding: 90px 28px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .artwork-story-inner {
-      max-width: 1420px;
-      margin: 0 auto;
-
-      display: grid;
-      grid-template-columns: .38fr 1.62fr;
-      gap: 60px;
-    }
-
-    .artwork-story h2 {
-      margin: 0;
-      max-width: 8ch;
-
-      font-size: clamp(3.3rem,6vw,6rem);
-      line-height: .93;
-      font-weight: 400;
-      letter-spacing: -.03em;
-    }
-
-    .artwork-story-copy {
-      max-width: 760px;
-    }
-
-    .artwork-story-copy p {
-      margin: 0 0 26px;
-
-      font-size: 1.05rem;
-      line-height: 1.78;
-      color: #4f4a43;
-    }
-
-    /* CIERRE */
-
-    .artwork-final {
-      padding: 100px 28px 115px;
-    }
-
-    .artwork-final-inner {
-      max-width: 1420px;
-      margin: 0 auto;
-    }
-
-    .artwork-final h2 {
-      margin: 18px 0 34px;
-      max-width: 10ch;
-
-      font-size: clamp(3.8rem,7vw,7rem);
-      line-height: .92;
-      font-weight: 400;
-      letter-spacing: -.035em;
+    [hidden] {
+      display: none !important;
     }
 
     /* VERSIÓN MÓVIL */
@@ -263,10 +105,8 @@
         display: flex !important;
         align-items: center !important;
         justify-content: space-between !important;
-
         min-height: 118px !important;
         padding: 18px !important;
-
         overflow: visible !important;
       }
 
@@ -281,9 +121,7 @@
       .mobile-language {
         display: flex;
         justify-content: flex-start;
-
         padding: 12px 0 18px;
-
         border-bottom: 1px solid rgba(22,21,19,.18);
       }
 
@@ -295,41 +133,30 @@
         display: block !important;
         visibility: visible !important;
         opacity: 1 !important;
-
         position: relative !important;
         z-index: 100001 !important;
-
         margin: 0 !important;
         padding: 10px 0 !important;
-
         border: 0 !important;
         background: transparent !important;
-
         color: #161513 !important;
-
         font-family: "DM Sans", sans-serif !important;
         font-size: 12px !important;
         font-weight: 500 !important;
-
         letter-spacing: .12em !important;
         text-transform: uppercase !important;
-
         cursor: pointer;
       }
 
       .mobile-nav {
         display: none;
-
         position: fixed;
         top: 118px;
         left: 0;
         right: 0;
-
         z-index: 999998;
-
         padding: 20px 18px 30px;
         background: #f3efe7;
-
         border-bottom: 1px solid rgba(22,21,19,.18);
       }
 
@@ -340,98 +167,14 @@
       .mobile-nav a {
         display: block;
         padding: 17px 0;
-
         border-bottom: 1px solid rgba(22,21,19,.18);
-
         color: #161513;
-
         font-family: "Playfair Display", serif;
         font-size: 32px;
         line-height: 1;
-
         text-decoration: none;
       }
 
-      /* IMAGEN MÓVIL */
-
-      .artwork-image-section {
-        padding: 40px 18px 0;
-      }
-
-      /* INFORMACIÓN MÓVIL */
-
-      .artwork-details {
-        padding: 65px 18px 58px;
-      }
-
-      .artwork-details-inner {
-        display: block;
-      }
-
-      .artwork-details-title {
-        margin-bottom: 34px;
-      }
-
-      .section-label {
-        margin-bottom: 12px;
-        font-size: .62rem;
-      }
-
-      .artwork-details-title h2 {
-        font-size: clamp(3rem,14vw,5rem);
-      }
-
-      .artwork-meta-row {
-        grid-template-columns: 105px 1fr;
-        gap: 15px;
-        padding: 17px 0;
-      }
-
-      .artwork-meta-label {
-        font-size: .6rem;
-      }
-
-      .artwork-meta-value {
-        font-size: .9rem;
-      }
-
-      .artwork-purchase {
-        margin-top: 26px !important;
-      }
-
-      .artwork-purchase .artwork-button {
-        margin-top: 0 !important;
-      }
-
-      /* DESCRIPCIÓN MÓVIL */
-
-      .artwork-story {
-        padding: 72px 18px;
-      }
-
-      .artwork-story-inner {
-        display: block;
-      }
-
-      .artwork-story h2 {
-        margin-bottom: 34px;
-        font-size: clamp(3rem,14vw,5rem);
-      }
-
-      .artwork-story-copy p {
-        font-size: .98rem;
-        line-height: 1.72;
-      }
-
-      /* CIERRE MÓVIL */
-
-      .artwork-final {
-        padding: 80px 18px 95px;
-      }
-
-      .artwork-final h2 {
-        font-size: clamp(3.4rem,15vw,5.2rem);
-      }
 
     }
 
@@ -490,41 +233,31 @@
         href="./index.html"
         data-es="Inicio"
         data-en="Home"
-      >
-        Inicio
-      </a>
+      >Inicio</a>
 
       <a
         href="./obra.html"
         data-es="Obra"
         data-en="Artwork"
-      >
-        Obra
-      </a>
+      >Obra</a>
 
       <a
         href="./artista.html"
         data-es="Artista"
         data-en="Artist"
-      >
-        Artista
-      </a>
+      >Artista</a>
 
       <a
         href="./proceso.html"
         data-es="Proceso"
         data-en="Process"
-      >
-        Proceso
-      </a>
+      >Proceso</a>
 
       <a
         href="./contacto.html"
         data-es="Contacto"
         data-en="Contact"
-      >
-        Contacto
-      </a>
+      >Contacto</a>
 
     </nav>
 
@@ -570,239 +303,125 @@
       href="./index.html"
       data-es="Inicio"
       data-en="Home"
-    >
-      Inicio
-    </a>
+    >Inicio</a>
 
     <a
       href="./obra.html"
       data-es="Obra"
       data-en="Artwork"
-    >
-      Obra
-    </a>
+    >Obra</a>
 
     <a
       href="./artista.html"
       data-es="Artista"
       data-en="Artist"
-    >
-      Artista
-    </a>
+    >Artista</a>
 
     <a
       href="./proceso.html"
       data-es="Proceso"
       data-en="Process"
-    >
-      Proceso
-    </a>
+    >Proceso</a>
 
     <a
       href="./contacto.html"
       data-es="Contacto"
       data-en="Contact"
-    >
-      Contacto
-    </a>
+    >Contacto</a>
 
   </nav>
 
-  <main data-artwork-id="consuelo">
+  <!-- IDENTIFICADOR DE INVENTARIO -->
 
-    <!-- FOTOGRAFÍA DE LA OBRA -->
+  <main class="artwork-sheet" data-artwork-id="consuelo">
 
-    <section class="artwork-image-section">
+    <div class="artwork-image-inner">
+      <img src="./assets/consuelo.jpg"
+           alt="Ese consuelo, pintura de Ismael Corrales"
+           data-alt-es="Ese consuelo, pintura de Ismael Corrales"
+           data-alt-en="Ese consuelo, a painting by Ismael Corrales">
+      <span class="sold-badge" data-es="Vendido" data-en="Sold" hidden>Vendido</span>
+    </div>
 
-      <div class="artwork-image-inner">
-
-        <img
-          src="./assets/consuelo.jpg"
-          alt="Ese consuelo, pintura de Ismael Corrales"
-        >
-
-      </div>
-
-    </section>
-
-    <!-- INFORMACIÓN DE LA OBRA -->
+    <a class="artwork-view" href="./assets/consuelo.jpg"
+       target="_blank" rel="noopener noreferrer"
+       data-es="Ver imagen completa" data-en="View full image">Ver imagen completa</a>
 
     <section class="artwork-details">
+      <h1 data-es="Ese consuelo" data-en="Ese consuelo">
+          Ese consuelo
+        </h1>
+      <p class="artwork-credit">Ismael Corrales · 2025</p>
 
-      <div class="artwork-details-inner">
-
-        <div class="artwork-details-title">
-
-          <p
-            class="section-label"
-            data-es="INFORMACIÓN"
-            data-en="INFORMATION"
-          >
-            INFORMACIÓN
-          </p>
-
-          <h2>
-            Ese consuelo.
-          </h2>
-
+      <div class="artwork-meta">
+        <div data-es="Acrílico sobre lienzo" data-en="Acrylic on canvas">Acrílico sobre lienzo</div>
+        <div>75 × 100 cm</div>
+        <div class="artwork-meta-row">
+          <span class="artwork-meta-label" data-es="Estado" data-en="Status" hidden>Estado</span>
+          <span id="artworkStatus" class="artwork-meta-value"
+                data-es="Disponibilidad por confirmar" data-en="Availability unconfirmed"
+                aria-live="polite">Disponibilidad por confirmar</span>
         </div>
-
-        <div>
-
-          <div class="artwork-meta">
-
-            <!-- ARTISTA -->
-
-            <div class="artwork-meta-row">
-
-              <span
-                class="artwork-meta-label"
-                data-es="Artista"
-                data-en="Artist"
-              >
-                Artista
-              </span>
-
-              <span class="artwork-meta-value">
-                Ismael Corrales
-              </span>
-
-            </div>
-
-            <!-- AÑO -->
-
-            <div class="artwork-meta-row">
-
-              <span
-                class="artwork-meta-label"
-                data-es="Año"
-                data-en="Year"
-              >
-                Año
-              </span>
-
-              <span class="artwork-meta-value">
-                2025
-              </span>
-
-            </div>
-
-            <!-- TÉCNICA -->
-
-            <div class="artwork-meta-row">
-
-              <span
-                class="artwork-meta-label"
-                data-es="Técnica"
-                data-en="Medium"
-              >
-                Técnica
-              </span>
-
-              <span
-                class="artwork-meta-value"
-                data-es="Acrílico sobre lienzo"
-                data-en="Acrylic on canvas"
-              >
-                Acrílico sobre lienzo
-              </span>
-
-            </div>
-
-            <!-- DIMENSIONES -->
-
-            <div class="artwork-meta-row">
-
-              <span
-                class="artwork-meta-label"
-                data-es="Dimensiones"
-                data-en="Dimensions"
-              >
-                Dimensiones
-              </span>
-
-              <span class="artwork-meta-value">
-                75 × 100 cm
-              </span>
-
-            </div>
-
-            <!-- ESTADO -->
-
-            <div class="artwork-meta-row">
-
-              <span
-                class="artwork-meta-label"
-                data-es="Estado"
-                data-en="Status"
-              >
-                Estado
-              </span>
-
-              <span
-                class="artwork-meta-value"
-                data-es="Disponible"
-                data-en="Available"
-              >
-                Disponible
-              </span>
-
-            </div>
-            <div class="artwork-meta-row" hidden>
-              <span class="artwork-meta-label" data-es="Precio" data-en="Price">Precio</span>
-              <span class="artwork-meta-value">$80 USD</span>
-            </div>
-
-            <!-- PRECIO -->
-
-            
-
-          </div>
-
-          <!-- ADQUIRIR OBRA -->
-
-          <div class="artwork-purchase">
-
-            <a
-              href="https://buy.stripe.com/8x28wI5vMbG3ftrfEBbAs03" target="_blank" rel="noopener noreferrer"
-              class="artwork-button"
-              data-es="Adquirir obra"
-              data-en="Acquire artwork"
-            >
-              Adquirir obra
-            </a>
-
-          </div>
-
-        </div>
-
       </div>
 
+      <div class="artwork-purchase" id="artworkPurchase" hidden>
+        <p class="artwork-price">$100 USD</p>
+        <p class="artwork-shipping"
+           data-es="Envío incluido"
+           data-en="Shipping included">Envío incluido</p>
+        <a href="https://buy.stripe.com/8x28wI5vMbG3ftrfEBbAs03" class="artwork-button" data-es="Adquirir obra" data-en="Acquire artwork"
+           target="_blank" rel="noopener noreferrer">Adquirir obra</a>
+      </div>
+
+      <a class="artwork-contact" href="mailto:corralesss444@gmail.com?subject=Ese%20consuelo"
+         data-es="Contactar a Ismael sobre esta obra"
+         data-en="Contact Ismael about this artwork">Contactar a Ismael sobre esta obra</a>
+
+      <div class="artwork-socials">
+        <a href="https://www.tiktok.com/@corralesss11" target="_blank" rel="noopener noreferrer"
+           aria-label="Abrir TikTok de Corrales (@corralesss11)"
+           data-aria-es="Abrir TikTok de Corrales (@corralesss11)"
+           data-aria-en="Open Corrales on TikTok (@corralesss11)">
+          <span class="artwork-social-icon">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M14 3v12a4 4 0 1 1-4-4M14 3c0 3.3 2.7 6 6 6" />
+            </svg>
+          </span>
+        </a>
+        <a href="https://www.instagram.com/corralesss_/" target="_blank" rel="noopener noreferrer"
+           aria-label="Abrir Instagram de Corrales"
+           data-aria-es="Abrir Instagram de Corrales"
+           data-aria-en="Open Corrales on Instagram">
+          <span class="artwork-social-icon">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <rect
+            x="2.5"
+            y="2.5"
+            width="19"
+            height="19"
+            rx="5"
+            />
+            <circle
+            cx="12"
+            cy="12"
+            r="4.2"
+            />
+            <circle
+            cx="17.6"
+            cy="6.6"
+            r="1"
+            fill="currentColor"
+            stroke="none"
+            />
+            </svg>
+          </span>
+        </a>
+      </div>
     </section>
 
-    <!-- SOBRE LA OBRA -->
-
     <section class="artwork-story">
-
-      <div class="artwork-story-inner">
-
-        <div>
-
-          <p
-            class="section-label"
-            data-es="SOBRE LA OBRA"
-            data-en="ABOUT THE ARTWORK"
-          >
-            SOBRE LA OBRA
-          </p>
-
-          <h2>
-            Ese consuelo.
-          </h2>
-
-        </div>
-
-        <div class="artwork-story-copy">
+      <h2 data-es="Sobre la obra" data-en="About the artwork">Sobre la obra</h2>
+      <div class="artwork-story-copy">
 
           <p
             data-es="Parte del archivo pictórico de Ismael Corrales, esta obra se construye desde la observación de una escena cotidiana y su transformación mediante la pintura."
@@ -825,43 +444,6 @@
           </p>
 
         </div>
-
-      </div>
-
-    </section>
-
-    <!-- CIERRE -->
-
-    <section class="artwork-final">
-
-      <div class="artwork-final-inner">
-
-        <p
-          class="eyebrow"
-          data-es="ADQUIRIR"
-          data-en="ACQUISITION"
-        >
-          ADQUIRIR
-        </p>
-
-        <h2
-          data-es="Consultar disponibilidad."
-          data-en="Inquire about availability."
-        >
-          Consultar disponibilidad.
-        </h2>
-
-        <a
-          href="./contacto.html"
-          class="text-link"
-          data-es="CONTACTAR →"
-          data-en="CONTACT →"
-        >
-          CONTACTAR →
-        </a>
-
-      </div>
-
     </section>
 
   </main>
@@ -951,7 +533,9 @@
         updateMenuButton(isOpen);
 
         if (isOpen) {
+
           header.classList.remove("header-hidden");
+
         }
 
       }
@@ -966,6 +550,7 @@
           function() {
 
             mobileMenu.classList.remove("open");
+
             updateMenuButton(false);
 
           }
@@ -986,8 +571,9 @@
           mobileMenu.classList.contains("open")
         );
 
-        document.title =
-          "Ese consuelo — Ismael Corrales";
+        document.title = english
+          ? "Ese consuelo — Ismael Corrales"
+          : "Ese consuelo — Ismael Corrales";
 
         const description =
           document.querySelector(
@@ -1028,6 +614,7 @@
           );
 
           lastScrollY = currentScrollY;
+
           return;
 
         }
@@ -1039,6 +626,7 @@
           );
 
           lastScrollY = currentScrollY;
+
           return;
 
         }
@@ -1071,6 +659,10 @@
 
   <script src="./idiomas.js?v=2"></script>
 
+  <!-- SISTEMA DE INVENTARIO — SUPABASE -->
+
   <script src="./inventario.js?v=3"></script>
+
 </body>
+
 </html>

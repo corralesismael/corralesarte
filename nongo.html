@@ -22,6 +22,7 @@
   >
 
   <link rel="stylesheet" href="./styles.css?v=147">
+  <link rel="stylesheet" href="./artwork-sheet.css">
 
   <style>
 
@@ -88,170 +89,6 @@
 
     .mobile-language {
       display: none;
-    }
-
-    /* IMAGEN */
-
-    .artwork-image-section {
-      padding: 60px 28px 0;
-    }
-
-    .artwork-image-inner {
-      max-width: 1420px;
-      margin: 0 auto;
-      position: relative;
-    }
-
-    .artwork-image-inner img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    /* ETIQUETA DE VENDIDO */
-
-    .artwork-image-inner .sold-badge {
-      position: absolute;
-      left: 18px;
-      bottom: 18px;
-      z-index: 2;
-      padding: 12px 24px;
-      border-radius: 12px;
-      background: #d00000;
-      color: #ffffff;
-      font-family: "DM Sans", sans-serif;
-      font-size: 22px;
-      font-weight: 400;
-      letter-spacing: .08em;
-      line-height: 1.2;
-      pointer-events: none;
-    }
-
-    /* INFORMACIÓN */
-
-    .artwork-details {
-      padding: 85px 28px 80px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .artwork-details-inner {
-      max-width: 1420px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: .38fr 1.62fr;
-      gap: 60px;
-    }
-
-    .artwork-details-title h2 {
-      margin: 0;
-      max-width: 10ch;
-      font-size: clamp(3.3rem,6vw,6rem);
-      line-height: .93;
-      font-weight: 400;
-      letter-spacing: -.03em;
-    }
-
-    .section-label {
-      margin: 0 0 16px;
-      font-family: "DM Sans", sans-serif;
-      font-size: .68rem;
-      font-weight: 500;
-      letter-spacing: .15em;
-      line-height: 1.4;
-      text-transform: uppercase;
-      color: #6f6a62;
-    }
-
-    /* DATOS TÉCNICOS */
-
-    .artwork-meta {
-      border-top: 1px solid var(--line);
-    }
-
-    .artwork-meta-row {
-      display: grid;
-      grid-template-columns: 145px 1fr;
-      gap: 28px;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .artwork-meta-label {
-      font-size: .66rem;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .artwork-meta-value {
-      font-size: .95rem;
-      line-height: 1.5;
-    }
-
-    /* BOTÓN DE ADQUISICIÓN */
-
-    .artwork-purchase {
-      margin-top: 24px !important;
-      padding: 0 !important;
-    }
-
-    .artwork-purchase .artwork-button {
-      margin-top: 0 !important;
-    }
-
-    /* SOBRE LA OBRA */
-
-    .artwork-story {
-      padding: 90px 28px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .artwork-story-inner {
-      max-width: 1420px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: .38fr 1.62fr;
-      gap: 60px;
-    }
-
-    .artwork-story h2 {
-      margin: 0;
-      max-width: 10ch;
-      font-size: clamp(3.3rem,6vw,6rem);
-      line-height: .93;
-      font-weight: 400;
-      letter-spacing: -.03em;
-    }
-
-    .artwork-story-copy {
-      max-width: 760px;
-    }
-
-    .artwork-story-copy p {
-      margin: 0 0 26px;
-      font-size: 1.05rem;
-      line-height: 1.78;
-      color: #4f4a43;
-    }
-
-    /* CIERRE */
-
-    .artwork-final {
-      padding: 100px 28px 115px;
-    }
-
-    .artwork-final-inner {
-      max-width: 1420px;
-      margin: 0 auto;
-    }
-
-    .artwork-final h2 {
-      margin: 18px 0 34px;
-      max-width: 10ch;
-      font-size: clamp(3.8rem,7vw,7rem);
-      line-height: .92;
-      font-weight: 400;
-      letter-spacing: -.035em;
     }
 
     /* CONTROL DE VISIBILIDAD */
@@ -338,94 +175,6 @@
         text-decoration: none;
       }
 
-      /* IMAGEN MÓVIL */
-
-      .artwork-image-section {
-        padding: 40px 18px 0;
-      }
-
-      .artwork-image-inner .sold-badge {
-        left: 12px;
-        bottom: 12px;
-        padding: 10px 18px;
-        border-radius: 10px;
-        font-size: 18px;
-      }
-
-      /* INFORMACIÓN MÓVIL */
-
-      .artwork-details {
-        padding: 65px 18px 58px;
-      }
-
-      .artwork-details-inner {
-        display: block;
-      }
-
-      .artwork-details-title {
-        margin-bottom: 34px;
-      }
-
-      .section-label {
-        margin-bottom: 12px;
-        font-size: .62rem;
-      }
-
-      .artwork-details-title h2 {
-        font-size: clamp(3rem,14vw,5rem);
-      }
-
-      .artwork-meta-row {
-        grid-template-columns: 105px 1fr;
-        gap: 15px;
-        padding: 17px 0;
-      }
-
-      .artwork-meta-label {
-        font-size: .6rem;
-      }
-
-      .artwork-meta-value {
-        font-size: .9rem;
-      }
-
-      .artwork-purchase {
-        margin-top: 26px !important;
-      }
-
-      .artwork-purchase .artwork-button {
-        margin-top: 0 !important;
-      }
-
-      /* DESCRIPCIÓN MÓVIL */
-
-      .artwork-story {
-        padding: 72px 18px;
-      }
-
-      .artwork-story-inner {
-        display: block;
-      }
-
-      .artwork-story h2 {
-        margin-bottom: 34px;
-        font-size: clamp(3rem,14vw,5rem);
-      }
-
-      .artwork-story-copy p {
-        font-size: .98rem;
-        line-height: 1.72;
-      }
-
-      /* CIERRE MÓVIL */
-
-      .artwork-final {
-        padding: 80px 18px 95px;
-      }
-
-      .artwork-final h2 {
-        font-size: clamp(3.4rem,15vw,5.2rem);
-      }
 
     }
 
@@ -584,260 +333,95 @@
 
   <!-- IDENTIFICADOR DE INVENTARIO -->
 
-  <main data-artwork-id="nongo">
+  <main class="artwork-sheet" data-artwork-id="nongo">
 
-    <!-- FOTOGRAFÍA DE LA OBRA -->
+    <div class="artwork-image-inner">
+      <img src="./assets/nongo.jpeg"
+           alt="Ñongo, pintura de Ismael Corrales"
+           data-alt-es="Ñongo, pintura de Ismael Corrales"
+           data-alt-en="Ñongo, a painting by Ismael Corrales">
+      <span class="sold-badge" data-es="Vendido" data-en="Sold" hidden>Vendido</span>
+    </div>
 
-    <section class="artwork-image-section">
-
-      <div class="artwork-image-inner">
-
-        <img
-          src="./assets/nongo.jpeg"
-          alt="Ñongo, pintura de Ismael Corrales"
-        >
-
-        <span
-          class="sold-badge"
-          data-es="Vendido"
-          data-en="Sold"
-          hidden
-        >
-          Vendido
-        </span>
-
-      </div>
-
-    </section>
-
-    <!-- INFORMACIÓN DE LA OBRA -->
+    <a class="artwork-view" href="./assets/nongo.jpeg"
+       target="_blank" rel="noopener noreferrer"
+       data-es="Ver imagen completa" data-en="View full image">Ver imagen completa</a>
 
     <section class="artwork-details">
+      <h1 data-es="Ñongo" data-en="Ñongo">
+          Ñongo
+        </h1>
+      <p class="artwork-credit">Ismael Corrales · 2025</p>
 
-      <div class="artwork-details-inner">
-
-        <div class="artwork-details-title">
-
-          <p
-            class="section-label"
-            data-es="INFORMACIÓN"
-            data-en="INFORMATION"
-          >
-            INFORMACIÓN
-          </p>
-
-          <h2
-            data-es="Ñongo"
-            data-en="Ñongo"
-          >
-            Ñongo
-          </h2>
-
+      <div class="artwork-meta">
+        <div data-es="Acrílico sobre lienzo" data-en="Acrylic on canvas">Acrílico sobre lienzo</div>
+        <div>100 × 76 cm</div>
+        <div class="artwork-meta-row">
+          <span class="artwork-meta-label" data-es="Estado" data-en="Status" hidden>Estado</span>
+          <span id="artworkStatus" class="artwork-meta-value"
+                data-es="Disponibilidad por confirmar" data-en="Availability unconfirmed"
+                aria-live="polite">Disponibilidad por confirmar</span>
         </div>
-
-        <div>
-
-          <div class="artwork-meta">
-
-            <!-- ARTISTA -->
-
-            <div class="artwork-meta-row">
-
-              <span
-                class="artwork-meta-label"
-                data-es="Artista"
-                data-en="Artist"
-              >
-                Artista
-              </span>
-
-              <span class="artwork-meta-value">
-                Ismael Corrales
-              </span>
-
-            </div>
-
-            <!-- AÑO -->
-
-            <div class="artwork-meta-row">
-
-              <span
-                class="artwork-meta-label"
-                data-es="Año"
-                data-en="Year"
-              >
-                Año
-              </span>
-
-              <span class="artwork-meta-value">
-                2025
-              </span>
-
-            </div>
-
-            <!-- TÉCNICA -->
-
-            <div class="artwork-meta-row">
-
-              <span
-                class="artwork-meta-label"
-                data-es="Técnica"
-                data-en="Medium"
-              >
-                Técnica
-              </span>
-
-              <span
-                class="artwork-meta-value"
-                data-es="Acrílico sobre lienzo"
-                data-en="Acrylic on canvas"
-              >
-                Acrílico sobre lienzo
-              </span>
-
-            </div>
-
-            <!-- DIMENSIONES -->
-
-            <div class="artwork-meta-row">
-
-              <span
-                class="artwork-meta-label"
-                data-es="Dimensiones"
-                data-en="Dimensions"
-              >
-                Dimensiones
-              </span>
-
-              <span class="artwork-meta-value">
-                100 × 76 cm
-              </span>
-
-            </div>
-
-            <!-- ESTADO DINÁMICO -->
-
-            <div class="artwork-meta-row">
-
-              <span
-                class="artwork-meta-label"
-                data-es="Estado"
-                data-en="Status"
-              >
-                Estado
-              </span>
-
-              <span
-                id="artworkStatus"
-                class="artwork-meta-value"
-                data-es="Disponibilidad por confirmar"
-                data-en="Availability unconfirmed"
-                aria-live="polite"
-              >
-                Disponibilidad por confirmar
-              </span>
-
-            </div>
-            <div class="artwork-meta-row" hidden>
-              <span class="artwork-meta-label" data-es="Precio" data-en="Price">Precio</span>
-              <span class="artwork-meta-value">$50 USD</span>
-            </div>
-
-                      </div>
-
-          <!-- ADQUIRIR OBRA — STRIPE -->
-
-          <div
-            class="artwork-purchase"
-            id="artworkPurchase"
-            hidden
-          >
-
-            <a
-              href="https://buy.stripe.com/00wfZa9M2aBZftr9gdbAs0o"
-              class="artwork-button"
-              data-es="Adquirir obra"
-              data-en="Acquire artwork"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Adquirir obra
-            </a>
-
-          </div>
-
-        </div>
-
       </div>
 
-    </section>
+      <div class="artwork-purchase" id="artworkPurchase" hidden>
+        <p class="artwork-price">$70 USD</p>
+        <p class="artwork-shipping"
+           data-es="Envío incluido"
+           data-en="Shipping included">Envío incluido</p>
+        <a href="https://buy.stripe.com/00wfZa9M2aBZftr9gdbAs0o" class="artwork-button" data-es="Adquirir obra" data-en="Acquire artwork"
+           target="_blank" rel="noopener noreferrer">Adquirir obra</a>
+      </div>
 
-    <!-- SOBRE LA OBRA -->
+      <a class="artwork-contact" href="mailto:corralesss444@gmail.com?subject=%C3%91ongo"
+         data-es="Contactar a Ismael sobre esta obra"
+         data-en="Contact Ismael about this artwork">Contactar a Ismael sobre esta obra</a>
+
+      <div class="artwork-socials">
+        <a href="https://www.tiktok.com/@corralesss11" target="_blank" rel="noopener noreferrer"
+           aria-label="Abrir TikTok de Corrales (@corralesss11)"
+           data-aria-es="Abrir TikTok de Corrales (@corralesss11)"
+           data-aria-en="Open Corrales on TikTok (@corralesss11)">
+          <span class="artwork-social-icon">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M14 3v12a4 4 0 1 1-4-4M14 3c0 3.3 2.7 6 6 6" />
+            </svg>
+          </span>
+        </a>
+        <a href="https://www.instagram.com/corralesss_/" target="_blank" rel="noopener noreferrer"
+           aria-label="Abrir Instagram de Corrales"
+           data-aria-es="Abrir Instagram de Corrales"
+           data-aria-en="Open Corrales on Instagram">
+          <span class="artwork-social-icon">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <rect
+            x="2.5"
+            y="2.5"
+            width="19"
+            height="19"
+            rx="5"
+            />
+            <circle
+            cx="12"
+            cy="12"
+            r="4.2"
+            />
+            <circle
+            cx="17.6"
+            cy="6.6"
+            r="1"
+            fill="currentColor"
+            stroke="none"
+            />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </section>
 
     <section class="artwork-story">
-
-      <div class="artwork-story-inner">
-
-        <div>
-
-          <p
-            class="section-label"
-            data-es="SOBRE LA OBRA"
-            data-en="ABOUT THE ARTWORK"
-          >
-            SOBRE LA OBRA
-          </p>
-
-          <h2
-            data-es="Ñongo"
-            data-en="Ñongo"
-          >
-            Ñongo
-          </h2>
-
-        </div>
-
-        <div class="artwork-story-copy"><p data-es="Un refugio improvisado se alza bajo árboles sin hojas. La lona entreabierta deja ver mantas y objetos cotidianos. La sombra sobre la tierra contrasta con el cielo claro y concentra la mirada en la entrada." data-en="A makeshift shelter stands beneath bare trees. The partly open tarp reveals blankets and everyday belongings. The shadow on the ground contrasts with the pale sky and draws the eye toward the entrance.">Un refugio improvisado se alza bajo árboles sin hojas. La lona entreabierta deja ver mantas y objetos cotidianos. La sombra sobre la tierra contrasta con el cielo claro y concentra la mirada en la entrada.</p></div>
-
-      </div>
-
-    </section>
-
-    <!-- CIERRE -->
-
-    <section
-      class="artwork-final"
-      id="artworkAcquisition"
-    >
-
-      <div class="artwork-final-inner">
-
-        <p
-          class="eyebrow"
-          data-es="ADQUIRIR"
-          data-en="ACQUISITION"
-        >
-          ADQUIRIR
-        </p>
-
-        <h2
-          data-es="Consultar disponibilidad."
-          data-en="Inquire about availability."
-        >
-          Consultar disponibilidad.
-        </h2>
-
-        <a
-          href="./contacto.html"
-          class="text-link"
-          data-es="CONTACTAR →"
-          data-en="CONTACT →"
-        >
-          CONTACTAR →
-        </a>
-
-      </div>
-
+      <h2 data-es="Sobre la obra" data-en="About the artwork">Sobre la obra</h2>
+      <div class="artwork-story-copy"><p data-es="Un refugio improvisado se alza bajo árboles sin hojas. La lona entreabierta deja ver mantas y objetos cotidianos. La sombra sobre la tierra contrasta con el cielo claro y concentra la mirada en la entrada." data-en="A makeshift shelter stands beneath bare trees. The partly open tarp reveals blankets and everyday belongings. The shadow on the ground contrasts with the pale sky and draws the eye toward the entrance.">Un refugio improvisado se alza bajo árboles sin hojas. La lona entreabierta deja ver mantas y objetos cotidianos. La sombra sobre la tierra contrasta con el cielo claro y concentra la mirada en la entrada.</p></div>
     </section>
 
   </main>
