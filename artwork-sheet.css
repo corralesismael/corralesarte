@@ -142,3 +142,31 @@
 .artwork-story p + p {
   margin-top: 16px;
 }
+
+.artwork-sheet .artwork-sold-status {
+  color: #b40000;
+  font-weight: 600;
+}
+
+.artwork-sheet .sold-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #b40000;
+  color: #fff;
+}
+
+.artwork-sold-notice {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid #d8d1c5;
+  background: #f3efe7;
+  color: #4f4a43;
+  line-height: 1.5;
+}
+
+.artwork-sold-notice p {
+  margin: 0;
+}
