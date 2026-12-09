@@ -181,6 +181,41 @@
       text-underline-offset: .2em;
     }
 
+    .artwork-socials {
+      display: flex;
+      gap: 6px;
+      margin: 10px 0 0 -7px;
+    }
+
+    .artwork-socials a {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      color: #161513;
+    }
+
+    .artwork-social-icon {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid #d8d1c5;
+      border-radius: 5px;
+      background: #f3efe7;
+    }
+
+    .artwork-social-icon svg {
+      display: block;
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     .artwork-story {
       border-top: 1px solid #d8d1c5;
     }
@@ -481,6 +516,47 @@
       <a class="artwork-contact" href="mailto:corralesss444@gmail.com?subject=Sonrisas%20de%20marfil%20y%20%C3%A9bano"
          data-es="Contactar a Ismael sobre esta obra"
          data-en="Contact Ismael about this artwork">Contactar a Ismael sobre esta obra</a>
+
+      <div class="artwork-socials">
+        <a href="https://www.tiktok.com/@corralesss11" target="_blank" rel="noopener noreferrer"
+           aria-label="Abrir TikTok de Corrales (@corralesss11)"
+           data-aria-es="Abrir TikTok de Corrales (@corralesss11)"
+           data-aria-en="Open Corrales on TikTok (@corralesss11)">
+          <span class="artwork-social-icon">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M14 3v12a4 4 0 1 1-4-4M14 3c0 3.3 2.7 6 6 6" />
+            </svg>
+          </span>
+        </a>
+        <a href="https://www.instagram.com/corralesss_/" target="_blank" rel="noopener noreferrer"
+           aria-label="Abrir Instagram de Corrales"
+           data-aria-es="Abrir Instagram de Corrales"
+           data-aria-en="Open Corrales on Instagram">
+          <span class="artwork-social-icon">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <rect
+            x="2.5"
+            y="2.5"
+            width="19"
+            height="19"
+            rx="5"
+            />
+            <circle
+            cx="12"
+            cy="12"
+            r="4.2"
+            />
+            <circle
+            cx="17.6"
+            cy="6.6"
+            r="1"
+            fill="currentColor"
+            stroke="none"
+            />
+            </svg>
+          </span>
+        </a>
+      </div>
     </section>
 
     <section class="artwork-story">
