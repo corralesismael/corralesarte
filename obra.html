@@ -155,12 +155,12 @@
     /* CATÁLOGO */
 
     .archive-grid {
-      max-width: 1420px;
+      max-width: 1560px;
       margin: 0 auto;
-      padding: 75px 28px 120px;
+      padding: 75px 18px 120px;
       display: grid;
-      grid-template-columns: repeat(2,minmax(0,1fr));
-      column-gap: 32px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 24px;
       row-gap: 85px;
     }
 
@@ -390,7 +390,6 @@
 
       .archive-grid {
         padding: 55px 18px 90px;
-        grid-template-columns: repeat(2,minmax(0,1fr));
         column-gap: 14px;
         row-gap: 58px;
       }
@@ -442,6 +441,12 @@
         font-size: clamp(3.4rem,15vw,5.2rem);
       }
 
+    }
+
+    @media (max-width: 600px) {
+      .archive-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
 
   </style>
