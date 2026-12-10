@@ -2253,9 +2253,9 @@ h3{
   will-change:transform;
 }
 
-.site-header.header-hidden{
-  transform:translateY(-110%) !important;
-  opacity:0 !important;
+body .site-header.header-hidden{
+  transform:none !important;
+  opacity:1 !important;
 }
 /* SELECCIÓN ACTUAL — DOS COLUMNAS */
 
