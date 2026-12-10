@@ -180,10 +180,6 @@
       text-align: left;
     }
 
-    .contact-form[hidden] {
-      display: none;
-    }
-
     .contact-field label {
       display: block;
       margin-bottom: 5px;
@@ -517,7 +513,13 @@
              data-aria-en="Open Corrales on TikTok (@corralesss11)"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"> <path d="M14 3v12a4 4 0 1 1-4-4M14 3c0 3.3 2.7 6 6 6" /> </svg></a>
         </div>
 
-        <form id="contactForm" class="contact-form" aria-describedby="contact-form-hint" hidden>
+        <form class="contact-form" action="https://formsubmit.co/corralesss444@gmail.com" method="post">
+          <input type="hidden" name="_url" value="https://corralesismael.github.io/corralesarte/contacto.html">
+          <input type="hidden" name="_next" value="https://corralesismael.github.io/corralesarte/contacto.html?enviado=1#contact-form-status">
+          <input type="hidden" name="_subject" value="Nuevo mensaje desde Corrales">
+          <p id="contact-form-status" role="status" hidden
+             data-es="Gracias. Recibimos tu mensaje."
+             data-en="Thank you. We received your message.">Gracias. Recibimos tu mensaje.</p>
           <div class="contact-field">
             <label for="contact-given-name" data-es="Nombre" data-en="First name">Nombre</label>
             <input type="text" id="contact-given-name" name="given-name" maxlength="80" required autocomplete="given-name">
@@ -538,10 +540,7 @@
             <label for="contact-message" data-es="Mensaje" data-en="Message">Mensaje</label>
             <textarea id="contact-message" name="message" maxlength="1000" required rows="5"></textarea>
           </div>
-          <p id="contact-form-hint"
-             data-es="Se abrirá tu aplicación de correo con el mensaje listo para enviar."
-             data-en="Your email app will open with the message ready to send.">Se abrirá tu aplicación de correo con el mensaje listo para enviar.</p>
-          <button type="submit" data-es="Abrir en mi correo" data-en="Open in my email app">Abrir en mi correo</button>
+          <button type="submit" data-es="Enviar correo" data-en="Send email">Enviar correo</button>
         </form>
       </div>
     </section>
@@ -727,19 +726,9 @@
 
     }, { passive: true });
 
-    const contactForm = document.getElementById("contactForm");
-
-    contactForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-      const fields = new FormData(contactForm);
-      const sender = [fields.get("given-name"), fields.get("family-name")].join(" ").trim();
-      const subject = fields.get("subject").trim().replace(/[\r\n]+/g, " ");
-      const body = [fields.get("message").trim(), "", sender, fields.get("email").trim()].join("\r\n");
-      const destination = document.querySelector(".contact-email").href;
-      window.location.href = destination + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    });
-
-    contactForm.hidden = false;
+    if (new URLSearchParams(window.location.search).get("enviado") === "1") {
+      document.getElementById("contact-form-status").hidden = false;
+    }
 
   </script>
 
