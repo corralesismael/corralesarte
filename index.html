@@ -161,7 +161,7 @@
     /* SELECCIÓN ACTUAL */
 
     .home-works {
-      padding: 0 28px 120px;
+      padding: 0 16px 120px;
       border-bottom: 1px solid var(--line);
     }
 
@@ -181,14 +181,14 @@
       line-height: 1.2;
     }
 
-    /* DOS COLUMNAS */
+    /* CUADRÍCULA DE OBRAS */
 
     #corrales-seleccion-actual {
       display: grid !important;
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 60px 28px !important;
+      gap: 38px 14px !important;
       width: 100% !important;
-      max-width: 1420px !important;
+      max-width: 1560px !important;
       margin: 0 auto !important;
       align-items: start !important;
     }
@@ -234,7 +234,7 @@
     }
 
     .home-works-footer {
-      max-width: 1420px;
+      max-width: 1560px;
       margin: 55px auto 0;
     }
 
@@ -368,16 +368,10 @@
         line-height: 1.7;
       }
 
-      /* OBRAS EN DOS COLUMNAS */
+      /* OBRAS EN MÓVIL */
 
       .home-works {
         padding: 0 18px 95px;
-      }
-
-      #corrales-seleccion-actual {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 38px 14px !important;
       }
 
       #corrales-seleccion-actual > article {
@@ -408,8 +402,12 @@
         margin-top: 42px;
       }
 
-      /* CIERRE MÓVIL */
+    }
 
+    @media (max-width: 600px) {
+      #corrales-seleccion-actual {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
     }
 
   </style>
@@ -605,20 +603,7 @@
     <section class="home-works" aria-label="Obras destacadas"
              data-aria-es="Obras destacadas" data-aria-en="Featured artworks">
 
-      <!-- CUADRÍCULA DE DOS COLUMNAS -->
-
-      <div
-        id="corrales-seleccion-actual"
-        class="works-grid"
-        style="
-          display:grid !important;
-          grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-          gap:38px 14px !important;
-          width:100% !important;
-          max-width:1420px !important;
-          margin:0 auto !important;
-        "
-      >
+      <div id="corrales-seleccion-actual" class="works-grid">
 
         <!-- OBRA 1 -->
 
