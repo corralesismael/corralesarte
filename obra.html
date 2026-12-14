@@ -226,7 +226,20 @@
       align-items: center;
     }
 
+    .archive-price-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+    }
+
+    .archive-shipping {
+      color: var(--muted);
+      font-size: .7rem;
+    }
+
     .archive-price {
+      white-space: nowrap;
       font-size: .78rem;
       font-weight: 500;
     }
@@ -263,7 +276,7 @@
       display: none !important;
     }
 
-    .archive-card[data-available="false"] .archive-price {
+    .archive-card[data-available="false"] .archive-price-line {
       display: none !important;
     }
 
@@ -415,9 +428,11 @@
         display: block;
       }
 
-      .archive-price {
-        display: block;
+      .archive-price-line {
         margin-bottom: 5px;
+      }
+
+      .archive-price {
         font-size: .7rem;
       }
 
@@ -1064,9 +1079,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $50 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $50 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -1135,9 +1153,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $40 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $40 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -1206,9 +1227,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $40 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $40 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -1277,9 +1301,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $40 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $40 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -1348,9 +1375,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $70 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $70 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -1419,9 +1449,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $50 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $50 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -1490,9 +1523,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $50 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $50 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -1561,9 +1597,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $100 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $100 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -1632,9 +1671,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $50 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $50 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -1703,9 +1745,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $50 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $50 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -1774,9 +1819,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $70 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $70 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -1914,9 +1962,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $50 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $50 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -1987,9 +2038,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $50 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $50 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -2060,9 +2114,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $100 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $100 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -2133,9 +2190,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $70 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $70 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -2204,9 +2264,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $50 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $50 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -2275,9 +2338,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $70 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $70 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -2346,9 +2412,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $40 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $40 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -2417,9 +2486,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $100 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $100 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -2490,9 +2562,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $50 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $50 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -2563,9 +2638,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $100 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $100 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -2636,9 +2714,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $100 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $100 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -2709,9 +2790,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $100 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $100 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -2782,9 +2866,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $100 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $100 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -2855,9 +2942,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $100 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $100 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -2928,9 +3018,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $100 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $100 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -3001,9 +3094,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $30 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $30 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -3059,9 +3155,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $100 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $100 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -3117,9 +3216,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $100 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $100 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -3175,9 +3277,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $100 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $100 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -3233,9 +3338,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $100 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $100 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
@@ -3291,9 +3399,12 @@
 
           <div class="archive-card-bottom">
 
-            <span class="archive-price">
-              $100 USD
-            </span>
+            <div class="archive-price-line">
+              <span class="archive-price">
+                $100 USD
+              </span>
+              <span class="archive-shipping" data-es="Envío incluido" data-en="Shipping included">Envío incluido</span>
+            </div>
 
             <span
               class="archive-status"
