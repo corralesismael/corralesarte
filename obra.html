@@ -168,8 +168,15 @@
       min-width: 0;
     }
 
-    .archive-card[hidden] {
+    .archive-card[hidden],
+    .archive-grid[data-filter="small-format"] .archive-card:not([data-format="small"]) {
       display: none !important;
+    }
+
+    .archive-empty {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: var(--muted);
     }
 
     .archive-image-link {
@@ -685,11 +692,25 @@
         DISPONIBLES
       </button>
 
+      <button
+        type="button"
+        class="archive-filter"
+        data-filter="small-format"
+        aria-pressed="false"
+        data-es="Formato pequeño"
+        data-en="Small format"
+      >
+        Formato pequeño
+      </button>
+
     </div>
 
     <!-- GALERÍA -->
 
     <section class="archive-grid">
+      <p class="archive-empty" role="status" hidden
+         data-es="Aún no hay obras en esta categoría."
+         data-en="There are no artworks in this category yet.">Aún no hay obras en esta categoría.</p>
 
       <article
         class="archive-card"
@@ -3625,8 +3646,14 @@
     const filterButtons =
       document.querySelectorAll(".archive-filter");
 
+    const archiveGrid =
+      document.querySelector(".archive-grid");
+
     const artworkCards =
-      document.querySelectorAll(".archive-card");
+      archiveGrid.querySelectorAll(".archive-card");
+
+    const archiveEmpty =
+      archiveGrid.querySelector(".archive-empty");
 
     filterButtons.forEach(function(button) {
 
@@ -3634,6 +3661,11 @@
 
         const selectedFilter =
           button.dataset.filter;
+
+        archiveGrid.dataset.filter = selectedFilter;
+        archiveEmpty.hidden =
+          selectedFilter !== "small-format" ||
+          archiveGrid.querySelector('.archive-card[data-format="small"]') !== null;
 
         filterButtons.forEach(function(otherButton) {
 
